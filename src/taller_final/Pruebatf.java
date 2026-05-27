@@ -1,5 +1,3 @@
-package taller_final;
-
 
 import java.awt.event.ActionEvent;
 import javax.swing.JOptionPane;
@@ -7,11 +5,12 @@ import javax.swing.SwingUtilities;
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        String cmd =e.getActionCommand();
+        String cmd = e.getActionCommand();
         switch (cmd) {
             // SUMAR
             case "SUMAR":
-                try {double n1 =validarCampo(txtNum1,"Número 1",true);
+                try {
+                    double n1 = validarCampo(txtNum1,"Número 1",true);
                     double n2 = validarCampo(txtNum2,"Número 2",true);
                     txtResultadoMat.setText(formatear(n1 + n2));
                 } catch (Exception ignored) {}
@@ -20,7 +19,7 @@ import javax.swing.SwingUtilities;
             case "RESTAR":
                 try {
                     double n1 = validarCampo(txtNum1,"Número 1",true);
-                    double n2 = validarCampo( txtNum2,"Número 2", true);
+                    double n2 = validarCampo(txtNum2,"Número 2",true);
                     txtResultadoMat.setText(formatear(n1 - n2));
                 } catch (Exception ignored) {}
                 break;
@@ -49,7 +48,7 @@ import javax.swing.SwingUtilities;
                 try {
                     double c = validarCampo(txtTempEntrada,"Temperatura",true);
                     double f =(c * 9 / 5) + 32;
-                    txtResultadoTemp.setText(formatear(c) +" °C = " +formatear(f) +" °F");
+                    txtResultadoTemp.setText(formatear(c) + " °C = " + formatear(f) + " °F");
                 } catch (Exception ignored) {}
                 break;
             // FAHRENHEIT → CELSIUS
@@ -57,7 +56,7 @@ import javax.swing.SwingUtilities;
                 try {
                     double f = validarCampo(txtTempEntrada,"Temperatura",true);
                     double c = (f - 32) * 5 / 9;
-                    txtResultadoTemp.setText(formatear(f) +" °F = " + formatear(c) +" °C");
+                    txtResultadoTemp.setText(formatear(f) + " °F = " + formatear(c) + " °C");
                 } catch (Exception ignored) {}
                 break;
             // USD → COP
@@ -81,14 +80,14 @@ import javax.swing.SwingUtilities;
     // FORMATEAR
     private String formatear(double valor) {
         if (valor == Math.floor(valor)) {
-            return String.valueOf(
-                    (long) valor);
+            return String.valueOf((long) valor);
         }
         return String.format("%.2f",valor);
     }
     private String formatearMoneda(double valor) {
-        return String.format( "%,.2f",valor);
+        return String.format("%,.2f",valor);
     }
+    // MAIN
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             new Taller_final();
